@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task & Issue Workspace
 
-## Getting Started
+A single-page web app for managing software-team tasks and issues. Built as a frontend evaluation for Overwork AI.
 
-First, run the development server:
+Live demo: https://evaluation-one-plum.vercel.app/
+
+## Features
+
+- 40 realistic seed tasks on first load (bugs, features, design, docs, refactor, testing)
+- Sortable data table (Title, Status, Priority, Tag, Updated) with a sticky header
+- Debounced search across task titles, combined with status and priority filters
+- Inline title editing (Enter saves, Esc cancels) and inline status/priority dropdowns
+- Bulk actions: select rows and update status, update priority, or delete from a floating action bar
+- Command palette (Ctrl+K / Cmd+K) with Recent, Tasks, Filters, and Actions sections
+- Light / dark mode, persisted across reloads
+- All data persisted in localStorage, with a "Reset demo data" action
+- Responsive down to 375px width
+
+## Tech stack
+
+- Next.js (App Router) + React + TypeScript
+- Tailwind CSS
+- No backend, no database - everything runs locally in the browser
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## AI assistance
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This app was built with the help of Antigravity (Google's AI-powered IDE). The code was generated and refined with AI assistance, then tested and verified by hand against the full feature checklist.
