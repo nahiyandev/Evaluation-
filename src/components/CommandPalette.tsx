@@ -178,8 +178,11 @@ export function CommandPalette({
   if (!isOpen) return null;
 
   const executeItem = (item: PaletteItem) => {
+    const normalizedId = item.id.startsWith("recent-")
+      ? item.id.slice("recent-".length)
+      : item.id;
     const recentEntry: RecentCommand = {
-      id: `${item.actionType}-${item.value ?? item.id}`,
+      id: normalizedId,
       label: item.label,
       section:
         item.section === "Recent"
@@ -316,7 +319,21 @@ export function CommandPalette({
               const sectionItems = allItems.filter(
                 (item) => item.section === section
               );
-              if (sectionItems.length === 0) return null;
+              if (sectionItems.length === 0) {
+                if (section === "Recent" && !query.trim()) {
+                  return (
+                    <div key={section} className="mb-1.5">
+                      <div className="px-2.5 py-1 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                        {section}
+                      </div>
+                      <div className="px-2.5 py-1.5 text-xs text-zinc-400 dark:text-zinc-500">
+                        No recent commands yet
+                      </div>
+                    </div>
+                  );
+                }
+                return null;
+              }
 
               return (
                 <div key={section} className="mb-1.5 last:mb-0">
